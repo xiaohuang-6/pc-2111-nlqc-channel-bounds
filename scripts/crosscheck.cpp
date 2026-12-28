@@ -344,7 +344,7 @@ int main() {
         std::cout << "T3_J_Ud_d" << d << "=" << shannon_entropy(probs) << "\n";
     }
 
-    // 4. T4: Exact CNOT depolarizing root p_J + direct 16x16 Choi verification of 9-term 8/11 certificate!
+    // 4. T4: Exact CNOT depolarizing root p_J + direct 16x16 Choi verification of 7-protocol 0/1-way 8/11 certificate!
     auto J_cnot_dep = [](double p) {
         std::vector<double> bd = {0.5*(1-p)+p/4, 0.5*(1-p)+p/4, p/4, p/4};
         double lhi = (1-p)/2 + p/8, llo = p/8;
@@ -369,14 +369,17 @@ int main() {
         std::cout << 0.5 * (lo3 + hi3) << "\n";
     }
 
-    // Verify 9-term zero-cost CNOT certificate on FULL 16x16 Choi matrix!
-    Mat I2(2), X(2), Y(2), Z(2), H(2), S(2);
+    // Verify 7-protocol (0-comm local / 1-way, zero-entanglement) CNOT certificate
+    // AND audit the 4 withdrawn 2-round protocols (each has J_sym = 1 => E >= 1/2 ebit)!
+    Mat I2(2), X(2), Y(2), Z(2), H(2), S(2), Sdag(2), Rx_p(2);
     I2(0,0)=1; I2(1,1)=1;
     X(0,1)=1; X(1,0)=1;
     Y(0,1)=cd(0,-1); Y(1,0)=cd(0,1);
     Z(0,0)=1; Z(1,1)=-1;
     H(0,0)=invs; H(0,1)=invs; H(1,0)=invs; H(1,1)=-invs;
     S(0,0)=1; S(1,1)=cd(0,1);
+    Sdag(0,0)=1; Sdag(1,1)=cd(0,-1);
+    Rx_p(0,0)=invs; Rx_p(0,1)=cd(0,-invs); Rx_p(1,0)=cd(0,-invs); Rx_p(1,1)=invs;
     std::array<Mat, 4> paulis = {I2, X, Y, Z};
     Mat CNOT(4), SWAP(4);
     CNOT(0,0)=1; CNOT(1,1)=1; CNOT(2,3)=1; CNOT(3,2)=1;
@@ -388,6 +391,16 @@ int main() {
                 R(i,j) = 0.5 * (I2(i,j) + static_cast<double>(sgn) * P(i,j));
         return R;
     };
+    auto ket_bra = [](const std::array<cd, 2>& v, const std::array<cd, 2>& w) {
+        Mat R(2);
+        for (int i = 0; i < 2; ++i)
+            for (int j = 0; j < 2; ++j)
+                R(i, j) = v[static_cast<size_t>(i)] * std::conj(w[static_cast<size_t>(j)]);
+        return R;
+    };
+    const std::array<cd, 2> k0Z = {cd(1,0), cd(0,0)}, k1Z = {cd(0,0), cd(1,0)};
+    const std::array<cd, 2> k0X = {cd(invs,0), cd(invs,0)}, k1X = {cd(invs,0), cd(-invs,0)};
+    const std::array<cd, 2> k0Y = {cd(invs,0), cd(0,invs)}, k1Y = {cd(invs,0), cd(0,-invs)};
     auto choi_k = [](const std::vector<Mat>& Ks) {
         Mat chi(16);
         for (const auto& K : Ks) {
@@ -404,26 +417,87 @@ int main() {
     auto add_scaled = [](Mat& A, const Mat& B, double w) {
         for (size_t i = 0; i < A.a.size(); ++i) A.a[i] += w * B.a[i];
     };
-    std::vector<std::pair<double, std::vector<Mat>>> protos = {
-        {1.0/11.0, {kron(X, Y)}},
-        {1.0/11.0, {matmul(kron(H, matmul(X, H)), SWAP)}},
-        {1.0/11.0, {matmul(kron(matmul(S, H), matmul(H, S)), SWAP)}},
-        {2.0/11.0, {kron(I2, proj(X, +1)), kron(I2, matmul(Y, proj(X, -1)))}},
-        {2.0/11.0, {kron(proj(Z, +1), I2), kron(matmul(X, proj(Z, -1)), I2)}},
-        {1.0/11.0, {matmul(kron(proj(X, +1), I2), CNOT), matmul(kron(proj(X, -1), I2), CNOT)}},
-        {1.0/11.0, {matmul(kron(proj(Y, +1), I2), CNOT), matmul(kron(proj(Y, -1), I2), CNOT)}},
-        {1.0/11.0, {matmul(kron(I2, proj(Y, +1)), CNOT), matmul(kron(I2, proj(Y, -1)), CNOT)}},
-        {1.0/11.0, {matmul(kron(I2, proj(Z, +1)), CNOT), matmul(kron(I2, proj(Z, -1)), CNOT)}},
+    auto max_diff = [](const Mat& A, const Mat& B) {
+        double mx = 0.0;
+        for (size_t i = 0; i < A.a.size(); ++i) mx = std::max(mx, std::abs(A.a[i] - B.a[i]));
+        return mx;
+    };
+    // mode: 0 = local (chi_ABCD = chi_AC x chi_BD),
+    //       1 = 1-way A->B classical (chi_ABC = chi_AC x I/2),
+    //       2 = 1-way B->A classical (chi_ABD = chi_BD x I/2),
+    //       3 = 1-way A->B quantum (chi_ABCD = |v><v|_C x chi_ABD),
+    //       4 = 1-way B->A quantum (chi_ABCD = |w><w|_D x chi_ABC).
+    struct Proto {
+        double w;
+        int mode;
+        std::array<cd, 2> fixed_ket;
+        std::vector<Mat> Ks;
+    };
+    Mat SH = matmul(S, H);
+    std::vector<Proto> protos = {
+        {1.0/11.0, 0, k0Z, {kron(S, Rx_p)}},
+        {1.0/11.0, 1, k0Z, {kron(proj(Z, +1), I2), kron(proj(Z, -1), X)}},
+        {1.0/11.0, 2, k0Z, {kron(I2, proj(X, +1)), kron(Z, proj(X, -1))}},
+        {2.0/11.0, 3, k0Y, {matmul(kron(ket_bra(k0Y, k0Y), SH), SWAP), matmul(kron(ket_bra(k0Y, k1Y), matmul(X, SH)), SWAP)}},
+        {2.0/11.0, 3, k0X, {matmul(kron(ket_bra(k0X, k0Z), I2), SWAP), matmul(kron(ket_bra(k0X, k1Z), X), SWAP)}},
+        {2.0/11.0, 4, k0Y, {matmul(kron(Rx_p, ket_bra(k0Y, k0X)), SWAP), matmul(kron(matmul(Z, Rx_p), ket_bra(k0Y, k1X)), SWAP)}},
+        {2.0/11.0, 4, k0Z, {matmul(kron(S, ket_bra(k0Z, k0Y)), SWAP), matmul(kron(Sdag, ket_bra(k0Z, k1Y)), SWAP)}},
     };
     Mat chi_tot(16);
     double max_cptp_err = 0.0;
+    double max_jsym = -1e9;
+    double max_nosig_err = 0.0;
     for (const auto& pr : protos) {
         Mat comp(4);
-        for (const auto& K : pr.second) add_scaled(comp, matmul(dagger(K), K), 1.0);
+        for (const auto& K : pr.Ks) add_scaled(comp, matmul(dagger(K), K), 1.0);
         for (int i = 0; i < 4; ++i)
             for (int j = 0; j < 4; ++j)
                 max_cptp_err = std::max(max_cptp_err, std::abs(comp(i,j) - (i==j ? 1.0 : 0.0)));
-        Mat ck = choi_k(pr.second);
+        Mat ck = choi_k(pr.Ks);
+        double js = std::max(J_from_choi(ck, {2,2,2,2}), J_swap_from_choi(ck, {2,2,2,2}));
+        max_jsym = std::max(max_jsym, js);
+        // Verify exact one-way / decoupled-output structure directly on Choi matrix!
+        if (pr.mode == 0) {
+            Mat cAC = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<2));
+            Mat cBD = ptrace4(ck, {2,2,2,2}, (1<<1)|(1<<3));
+            Mat prod(16);
+            for (int a=0;a<2;++a) for (int b=0;b<2;++b) for (int c=0;c<2;++c) for (int d=0;d<2;++d)
+                for (int a2=0;a2<2;++a2) for (int b2=0;b2<2;++b2) for (int c2=0;c2<2;++c2) for (int d2=0;d2<2;++d2)
+                    prod(a*8+b*4+c*2+d, a2*8+b2*4+c2*2+d2) = cAC(a*2+c, a2*2+c2) * cBD(b*2+d, b2*2+d2);
+            max_nosig_err = std::max(max_nosig_err, max_diff(ck, prod));
+        } else if (pr.mode == 1) {
+            Mat cABC = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<1)|(1<<2));
+            Mat cAC = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<2));
+            Mat prod(8);
+            for (int a=0;a<2;++a) for (int b=0;b<2;++b) for (int c=0;c<2;++c)
+                for (int a2=0;a2<2;++a2) for (int b2=0;b2<2;++b2) for (int c2=0;c2<2;++c2)
+                    prod(a*4+b*2+c, a2*4+b2*2+c2) = cAC(a*2+c, a2*2+c2) * (b == b2 ? 0.5 : 0.0);
+            max_nosig_err = std::max(max_nosig_err, max_diff(cABC, prod));
+        } else if (pr.mode == 2) {
+            Mat cABD = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<1)|(1<<3));
+            Mat cBD = ptrace4(ck, {2,2,2,2}, (1<<1)|(1<<3));
+            Mat prod(8);
+            for (int a=0;a<2;++a) for (int b=0;b<2;++b) for (int d=0;d<2;++d)
+                for (int a2=0;a2<2;++a2) for (int b2=0;b2<2;++b2) for (int d2=0;d2<2;++d2)
+                    prod(a*4+b*2+d, a2*4+b2*2+d2) = cBD(b*2+d, b2*2+d2) * (a == a2 ? 0.5 : 0.0);
+            max_nosig_err = std::max(max_nosig_err, max_diff(cABD, prod));
+        } else if (pr.mode == 3) {
+            Mat fc = ket_bra(pr.fixed_ket, pr.fixed_ket);
+            Mat cABD = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<1)|(1<<3));
+            Mat prod(16);
+            for (int a=0;a<2;++a) for (int b=0;b<2;++b) for (int c=0;c<2;++c) for (int d=0;d<2;++d)
+                for (int a2=0;a2<2;++a2) for (int b2=0;b2<2;++b2) for (int c2=0;c2<2;++c2) for (int d2=0;d2<2;++d2)
+                    prod(a*8+b*4+c*2+d, a2*8+b2*4+c2*2+d2) = fc(c, c2) * cABD(a*4+b*2+d, a2*4+b2*2+d2);
+            max_nosig_err = std::max(max_nosig_err, max_diff(ck, prod));
+        } else if (pr.mode == 4) {
+            Mat fd = ket_bra(pr.fixed_ket, pr.fixed_ket);
+            Mat cABC = ptrace4(ck, {2,2,2,2}, (1<<0)|(1<<1)|(1<<2));
+            Mat prod(16);
+            for (int a=0;a<2;++a) for (int b=0;b<2;++b) for (int c=0;c<2;++c) for (int d=0;d<2;++d)
+                for (int a2=0;a2<2;++a2) for (int b2=0;b2<2;++b2) for (int c2=0;c2<2;++c2) for (int d2=0;d2<2;++d2)
+                    prod(a*8+b*4+c*2+d, a2*8+b2*4+c2*2+d2) = fd(d, d2) * cABC(a*4+b*2+c, a2*4+b2*2+c2);
+            max_nosig_err = std::max(max_nosig_err, max_diff(ck, prod));
+        }
         Mat ctw(16);
         for (int ia = 0; ia < 4; ++ia)
             for (int ib = 0; ib < 4; ++ib) {
@@ -435,18 +509,31 @@ int main() {
                 Mat Utw = kron(Pt, Q);
                 add_scaled(ctw, matmul(matmul(Utw, ck), dagger(Utw)), 1.0 / 16.0);
             }
-        add_scaled(chi_tot, ctw, pr.first);
+        add_scaled(chi_tot, ctw, pr.w);
+    }
+    // Audit the 4 withdrawn 2-round protocols (confirm each has J_sym = 1 => E >= 1/2 ebit)
+    std::vector<std::vector<Mat>> withdrawn = {
+        {matmul(kron(proj(X, +1), I2), CNOT), matmul(kron(proj(X, -1), I2), CNOT)},
+        {matmul(kron(proj(Y, +1), I2), CNOT), matmul(kron(proj(Y, -1), I2), CNOT)},
+        {matmul(kron(I2, proj(Y, +1)), CNOT), matmul(kron(I2, proj(Y, -1)), CNOT)},
+        {matmul(kron(I2, proj(Z, +1)), CNOT), matmul(kron(I2, proj(Z, -1)), CNOT)},
+    };
+    double withdrawn_min_jsym = 1e9;
+    for (const auto& Ks : withdrawn) {
+        Mat cw = choi_k(Ks);
+        double js = std::max(J_from_choi(cw, {2,2,2,2}), J_swap_from_choi(cw, {2,2,2,2}));
+        withdrawn_min_jsym = std::min(withdrawn_min_jsym, js);
     }
     Mat chi_cnot = choi_k({CNOT});
     Mat chi_tgt(16);
     add_scaled(chi_tgt, chi_cnot, 3.0 / 11.0);
     for (int i = 0; i < 16; ++i) chi_tgt(i, i) += (8.0 / 11.0) / 16.0;
-    double max_choi_err = 0.0;
-    for (int i = 0; i < 16; ++i)
-        for (int j = 0; j < 16; ++j)
-            max_choi_err = std::max(max_choi_err, std::abs(chi_tot(i,j) - chi_tgt(i,j)));
+    double max_choi_err = max_diff(chi_tot, chi_tgt);
     std::cout << "T4_cert_max_cptp_err=" << max_cptp_err << "\n";
     std::cout << "T4_cert_max_choi_err=" << max_choi_err << "\n";
+    std::cout << "T4_cert_max_Jsym=" << max_jsym << "\n";
+    std::cout << "T4_cert_max_nosig_err=" << max_nosig_err << "\n";
+    std::cout << "T4_withdrawn_min_Jsym=" << withdrawn_min_jsym << "\n";
 
     // Also verify J_from_choi on CNOT at p=0.1 matches closed form!
     Mat chi_dep(16);

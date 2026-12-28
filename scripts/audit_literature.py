@@ -174,17 +174,22 @@ def run_audit() -> dict:
         "flag_reason": "mismatch" if abs(beta - expected_beta) > 1e-10 else "none",
     })
 
-    # 11. Theorem 4 depolarized CNOT bracket consistency check
+    # 11. Theorem 4 depolarized CNOT bracket consistency check (rev. 1: 7-protocol 0/1-way cert)
+    cert = t4["exact_cnot_zero_cost_certificate"]
     pJ = float(t4["cnot_threshold_bracket"]["p_J_lower_bound"])
     p0 = 8.0 / 11.0
+    n_proto = int(cert["protocol_count"])
+    max_jsym = max(float(r["J_sym_bits"]) for r in cert["protocols"])
     checked.append({
         "id": "T4_CNOT_depolarizing_bracket",
-        "source": "Self-derived (Theorem 4)",
-        "printed_claim": "p_J(CNOT) < p_0_cert = 8/11",
+        "source": "Self-derived (Theorem 4, rev. 1: 7-protocol 0-comm/1-way zero-entanglement certificate)",
+        "printed_claim": "p_J(CNOT) < p_0_cert = 8/11 with all protocols 0/1-way and J_sym = 0",
         "computed_pJ": f"{pJ:.12f}",
         "computed_p0": f"{p0:.12f}",
-        "flagged": not (0.0 < pJ < p0 < 1.0),
-        "flag_reason": "invalid bracket ordering" if not (0.0 < pJ < p0 < 1.0) else "none",
+        "protocol_count": n_proto,
+        "max_protocol_J_sym_bits": f"{max_jsym:.6f}",
+        "flagged": not (0.0 < pJ < p0 < 1.0 and max_jsym <= 1e-12),
+        "flag_reason": "invalid bracket or nonzero J_sym" if not (0.0 < pJ < p0 < 1.0 and max_jsym <= 1e-12) else "none",
     })
 
     manual_only = [

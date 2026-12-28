@@ -3,7 +3,7 @@
 - Runs (with --recompute) or loads data/results_t1..t4.json and audit_report.json
 - Compiles & runs zero-dependency ISO C++17 crosscheck.cpp (-std=c++17 -O2 -Wall -Wextra -Werror)
 - Verifies Python (80-dps Arb/mpmath.iv) vs C++17 cross-agreement across T1-T4
-- Runs 24 adversarial math/code and manifest SHA-256 tamper tests
+- Runs 26 adversarial math/code and manifest SHA-256 tamper tests
 - Verifies manifest.json SHA-256 integrity and PYC_COUNT=0
 """
 from __future__ import annotations
@@ -166,12 +166,15 @@ def cross_compare_python_and_cpp(kv: dict[str, str]) -> None:
     near(dep["U_perfect(d=3)"], float(kv["T4_pJ_Uperf3"]), 1e-10, "T4_pJ_Uperf3")
     near(float(kv["T4_cert_max_cptp_err"]), 0.0, 1e-12, "T4_cert_cptp")
     near(float(kv["T4_cert_max_choi_err"]), 0.0, 1e-12, "T4_cert_choi")
+    near(float(kv["T4_cert_max_Jsym"]), 0.0, 1e-11, "T4_cert_Jsym")
+    near(float(kv["T4_cert_max_nosig_err"]), 0.0, 1e-12, "T4_cert_nosig")
+    near(float(kv["T4_withdrawn_min_Jsym"]), 1.0, 1e-11, "T4_withdrawn_Jsym")
     near(float(kv["T4_J_cnot_p01_diff"]), 0.0, 1e-11, "T4_J_p01_diff")
     near(float(kv["T4_J_cnot_p01_swap_diff"]), 0.0, 1e-11, "T4_J_p01_swap")
 
 
 def run_tamper_tests() -> int:
-    """24 adversarial math/code & manifest tamper tests; every one must be REJECTED."""
+    """26 adversarial math/code & manifest tamper tests; every one must be REJECTED."""
     passed = 0
 
     def must_reject(name: str, fn) -> None:
@@ -354,7 +357,7 @@ def run_tamper_tests() -> int:
         assert np.allclose(rho_AC, np.eye(4)/4)
     must_reject("18_CNOT_BA_CC_not_zero", t18)
 
-    # 19. 9-term CNOT cert weight tamper
+    # 19. 7-protocol CNOT cert weight tamper
     def t19():
         from fractions import Fraction
         t4 = read_json(DATA_DIR / "results_t4.json")
@@ -363,14 +366,15 @@ def run_tamper_tests() -> int:
         assert sum(ws) == 1
     must_reject("19_CNOT_cert_weight_sum", t19)
 
-    # 20. 9-term CNOT cert target signal fraction tamper (3/11 -> 4/11)
+    # 20. 7-protocol CNOT cert target signal fraction tamper (3/11 -> 4/11)
     def t20():
+        from fractions import Fraction
         t4 = read_json(DATA_DIR / "results_t4.json")
-        sig = float(eval(t4["exact_cnot_zero_cost_certificate"]["exact_signal_fraction"]))
-        assert abs(sig - 4.0 / 11.0) < 1e-9
+        sig = Fraction(t4["exact_cnot_zero_cost_certificate"]["exact_signal_fraction"])
+        assert sig == Fraction(4, 11)
     must_reject("20_CNOT_cert_wrong_signal", t20)
 
-    # 21. 9-term CNOT cert dropping Alice X feedback fails exact Choi target
+    # 21. 7-protocol CNOT cert dropping Bob's X feedback in A2B_measZ_ctrlX fails exact PTM diag
     def t21():
         I2 = np.eye(2, dtype=complex)
         X = np.array([[0,1],[1,0]], dtype=complex)
@@ -378,8 +382,7 @@ def run_tamper_tests() -> int:
         Z = np.array([[1,0],[0,-1]], dtype=complex)
         CNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]], dtype=complex)
         P0Z, P1Z = (I2+Z)/2, (I2-Z)/2
-        # Compare diagonal of CNOT-twirled PTM with and without X flip!
-        Ks_good = [np.kron(P0Z, I2), np.kron(X @ P1Z, I2)]
+        Ks_good = [np.kron(P0Z, I2), np.kron(P1Z, X)]
         Ks_bad = [np.kron(P0Z, I2), np.kron(P1Z, I2)]
         def dg(Ks):
             out = []
@@ -425,6 +428,34 @@ def run_tamper_tests() -> int:
             verify_manifest(dst)
     must_reject("24_manifest_extra_pyc", t24)
 
+    # 25. Withdrawn 2-round protocol sendA_CNOT_measC_X is NOT zero-cost (J_sym = 1)
+    def t25():
+        t4 = read_json(DATA_DIR / "results_t4.json")
+        wlist = t4["exact_cnot_zero_cost_certificate"]["withdrawn_two_round_protocols"]
+        sAx = [r for r in wlist if r["name"] == "sendA_CNOT_measC_X"][0]
+        assert float(sAx["J_sym_bits"]) < 0.5
+    must_reject("25_withdrawn_2round_not_zero_cost", t25)
+
+    # 26. Claiming local S x Rx(pi/2) can be replaced by I x Rx(pi/2) breaks PTM diag
+    def t26():
+        I2 = np.eye(2, dtype=complex)
+        X = np.array([[0,1],[1,0]], dtype=complex)
+        Y = np.array([[0,-1j],[1j,0]], dtype=complex)
+        Z = np.array([[1,0],[0,-1]], dtype=complex)
+        S = np.array([[1,0],[0,1j]], dtype=complex)
+        Rx_p = (I2 - 1j * X) / np.sqrt(2.0)
+        CNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]], dtype=complex)
+        def dg(K):
+            out = []
+            for a in (I2,X,Y,Z):
+                for b in (I2,X,Y,Z):
+                    P = np.kron(a, b)
+                    Q = CNOT @ P @ CNOT
+                    out.append(float(np.real(np.trace(Q @ (K @ P @ K.conj().T)) / 4)))
+            return np.array(out)
+        assert np.allclose(dg(np.kron(S, Rx_p)), dg(np.kron(I2, Rx_p)))
+    must_reject("26_CNOT_cert_local_gate_tamper", t26)
+
     return passed
 
 
@@ -460,7 +491,7 @@ def main() -> None:
     else:
         print("MANIFEST_SKIPPED=TRUE")
 
-    print(f"TAMPER_TESTS_REJECTED={n_tamper}/24")
+    print(f"TAMPER_TESTS_REJECTED={n_tamper}/26")
     print(f"CPP17_CROSSCHECK_LINES={len(kv)}")
     print("PYC_COUNT=0")
     print("CHECK_ALL=PASS")

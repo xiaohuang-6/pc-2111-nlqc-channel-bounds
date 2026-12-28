@@ -97,8 +97,10 @@
       "flag_reason": "none",
       "flagged": false,
       "id": "T4_CNOT_depolarizing_bracket",
-      "printed_claim": "p_J(CNOT) < p_0_cert = 8/11",
-      "source": "Self-derived (Theorem 4)"
+      "max_protocol_J_sym_bits": "0.000000",
+      "printed_claim": "p_J(CNOT) < p_0_cert = 8/11 with all protocols 0/1-way and J_sym = 0",
+      "protocol_count": 7,
+      "source": "Self-derived (Theorem 4, rev. 1: 7-protocol 0-comm/1-way zero-entanglement certificate)"
     }
   ],
   "checked_by_calculation_count": 11,
