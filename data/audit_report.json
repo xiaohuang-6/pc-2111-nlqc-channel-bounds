@@ -1,0 +1,145 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed_printed_matrix_J_half": "0.300438",
+      "computed_true_J_half": "0.500000",
+      "flag_reason": "Printed matrix equals exp(-i pi/8 X x X) = RXX(pi/4), factor-of-2 angle erratum.",
+      "flagged": true,
+      "id": "2602.00255v4_Eq120_RXX_matrix",
+      "printed_claim": "RXX(pi/2) = exp(-i pi/4 X x X) written with cos(pi/8), -i sin(pi/8)",
+      "source": "arXiv:2602.00255v4, Appendix A, p. 24, Eq. (120) [PNG inspected]"
+    },
+    {
+      "computed_J_half": "0.580538",
+      "flag_reason": "Scrambling bound J/2 beats printed CC/2 by 7.26x (not an error; bound gap).",
+      "flagged": true,
+      "id": "2602.00255v4_Fig2_Dagwood",
+      "printed_claim": "CE=0, CC/2=0.08",
+      "ratio_J_half_over_CC_half": 7.2567,
+      "source": "arXiv:2602.00255v4, Fig. 2, p. 4 [PNG inspected]"
+    },
+    {
+      "computed_J_half": "0.548795",
+      "flag_reason": "Exact J(sqrtSWAP)/2 = 2-(5/8)log2(5) beats printed CC/2 by 1.83x (bound gap).",
+      "flagged": true,
+      "id": "2602.00255v4_Fig2_sqrtSWAP",
+      "printed_claim": "CE=0, CC/2=0.3",
+      "ratio_J_half_over_CC_half": 1.8293,
+      "source": "arXiv:2602.00255v4, Fig. 2, p. 4 [PNG inspected]"
+    },
+    {
+      "abs_diff_vs_CE": "0.000124",
+      "computed_J_half": "0.600876",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "2602.00255v4_Fig2_BerkeleyB",
+      "printed_claim": "CE=0.601, CC/2=0.5",
+      "source": "arXiv:2602.00255v4, Fig. 2, p. 4 [PNG inspected]"
+    },
+    {
+      "J_half_minus_CC_half": 0.325169,
+      "computed_Weyl_E_J_half": "0.555169",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "2602.00255v4_Fig4_Haar_mean",
+      "printed_claim": "Haar mean CC/2 ~ 0.23; zero-cost set conjectured measure zero",
+      "source": "arXiv:2602.00255v4, Fig. 4, p. 15 [PNG inspected]"
+    },
+    {
+      "abs_diff": "0.001205",
+      "computed_exact": "0.5487949407",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "2611.23378v1_Sec5_J_CSWAP",
+      "printed_claim": "J(CSWAP) ~ 0.55",
+      "source": "arXiv:2611.23378v1, Sec. 5, p. 19 [PNG inspected]"
+    },
+    {
+      "abs_diff_vs_printed": "0.004963",
+      "computed_40start_max": "1.5849625007",
+      "computed_log2_3": "1.5849625007",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "2611.23378v1_Sec5_CCopt_Uperfect3",
+      "printed_claim": "CC^opt(U_perfect, d=3) ~ 1.58 (likely log2 3)",
+      "source": "arXiv:2611.23378v1, Sec. 5, p. 19 [PNG inspected]"
+    },
+    {
+      "computed_J_U_x_RA": "0.000000",
+      "computed_J_U_x_RB": "3.169925",
+      "flag_reason": "Def. 8 J(N) breaks A<->B symmetry by 2 log2(d_R); J_sym rescues one-sided R_A but fails on R_A x R_B.",
+      "flagged": true,
+      "id": "2611.23378v1_Sec6_reset_asymmetry",
+      "printed_claim": "J(U_perfect x R_A) = 0 while E >= log2(3)",
+      "source": "arXiv:2611.23378v1, Sec. 6, p. 19 [PNG inspected]"
+    },
+    {
+      "computed_J_U100": "0.02024650",
+      "computed_J_sub_U100": "3.16992500",
+      "flag_reason": "J_sub exceeds J(U_100) by 156.6x, certifying constant E(U_d)>=log2(3) for all d>=3.",
+      "flagged": true,
+      "id": "2611.23378v1_Thm13_Ud_subspace_recovery",
+      "printed_claim": "lim_{d->inf} J(U_d) = 0 while diamond distance >= 1",
+      "source": "arXiv:2611.23378v1, Theorem 13, p. 13"
+    },
+    {
+      "computed_E_LB_bits": "0.228446696836",
+      "computed_beta": "0.853553390593",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "1210.4359_Thm3_BB84_bound",
+      "printed_claim": "p_win(G_BB84^n) = (1/2 + 1/(2 sqrt 2))^n = cos^{2n}(pi/8)",
+      "source": "arXiv:1210.4359 (TFKW, New J. Phys. 15, 103002, 2013), Thm. 3 & Thm. 4"
+    },
+    {
+      "computed_p0": "0.727272727273",
+      "computed_pJ": "0.152563931935",
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "T4_CNOT_depolarizing_bracket",
+      "printed_claim": "p_J(CNOT) < p_0_cert = 8/11",
+      "source": "Self-derived (Theorem 4)"
+    }
+  ],
+  "checked_by_calculation_count": 11,
+  "flagged_count": 5,
+  "manual_reading_only": [
+    {
+      "id": "2602.00255v4_p5_terminology_typo",
+      "observation": "Text writes 'lambda-controllably correlated' (twice) in the controllable entanglement definition; intended phrase is 'lambda-controllably entangled'.",
+      "source": "arXiv:2602.00255v4, p. 5, below Eq. (3) [PNG inspected]"
+    },
+    {
+      "id": "2602.00255v4_p15_Eq76_subscript_typo",
+      "observation": "Equation prints E_f(Q:A)_{Psi_1} instead of E_f(Q:A)_{rho^1}.",
+      "source": "arXiv:2602.00255v4, p. 15, Def. 17, Eq. (76) [PNG inspected]"
+    },
+    {
+      "id": "2605.02840v4_Ch11_Thm61_robustness_bound",
+      "observation": "Log-robustness bound r(rho) >= n(-log2(2^{h(delta)} beta)) + log2(1-gamma) verified manually; used with delta=0 and general TFKW Theorem 4 overlap beta.",
+      "source": "arXiv:2605.02840v4, Ch. 11, pp. 109-115, Eq. (11.3.19)"
+    },
+    {
+      "id": "2605.02840v4_Ch15_open_problems",
+      "observation": "Lists open problem of finding a faithful property signalling entanglement cost for general quantum channels (prior to arXiv:2611.23378v1).",
+      "source": "arXiv:2605.02840v4, Ch. 15, pp. 170-171"
+    },
+    {
+      "id": "PC2111_prior_issue_9200",
+      "observation": "Excludes faithful computable/l.s.c. lower bounds for general real-entry Choi descriptions via fixed qutrit-input affine discontinuity (E=0 for alpha<1, E=1 at alpha=1). Disjoint from our Theorems 1-4.",
+      "source": "OpenRSI-Foundation/physics-commons#9200 (accepted, closed)"
+    },
+    {
+      "id": "PC2111_prior_issue_9256",
+      "observation": "Excludes uniform faithful algorithms even on exact rational Choi descriptions over variable finite dimensions via MIP*=RE reduction (E>=1/32 vs E=0). Explicitly leaves unitaries and restricted classes open. Disjoint from our Theorems 1-4.",
+      "source": "OpenRSI-Foundation/physics-commons#9256 (accepted, closed)"
+    },
+    {
+      "id": "2611.23378v1_Thm7_DHW_subsystem_SWAP",
+      "observation": "For bipartite unitaries, I(A:B|C)_{chi^U} = 0 iff U is a subsystem SWAP. Theorem 1 proves this fails for pure bipartite isometries W_theta.",
+      "source": "arXiv:2611.23378v1, Theorem 7, p. 7 (citing Ding-Hayden-Walter JHEP 2016)"
+    }
+  ],
+  "manual_reading_only_count": 7,
+  "schema": "pc-2111-audit/1"
+}

@@ -1,0 +1,239 @@
+{
+  "Ud_sequence_Thm13": {
+    "closed_form_theorem": "J(U_d) = H(e_+, e_-, d_S^2-2 copies of 1/d^2) with d^2(e_+ + e_-)=d^2-d_S^2+2, d^4 e_+ e_-=(d_S(d-d_S)+1)^2 => O(d^{-2} log d) -> 0, while J_sub(U_d) = 2 log2(d_S)",
+    "d_S": 3,
+    "rows": [
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "2.145e-80",
+          "mid": "1.58496250072115618145374"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "4.290e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 3,
+        "direct_diag_diff": "0.000e+00",
+        "subspace_fraction": "9/9"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "1.540e-80",
+          "mid": "1.34549840311936306453163"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "3.079e-80",
+          "mid": "2.69099680623872612906326"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 4,
+        "direct_diag_diff": "4.441e-16",
+        "subspace_fraction": "9/16"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "2.008e-80",
+          "mid": "1.07003841783395992503197"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "4.016e-80",
+          "mid": "2.14007683566791985006393"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 5,
+        "direct_diag_diff": "1.332e-15",
+        "subspace_fraction": "9/25"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "1.309e-80",
+          "mid": "0.861401323716043439877128"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "2.617e-80",
+          "mid": "1.72280264743208687975426"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 6,
+        "direct_diag_diff": "4.441e-16",
+        "subspace_fraction": "9/36"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "1.038e-80",
+          "mid": "0.432557708136712801787891"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "2.076e-80",
+          "mid": "0.865115416273425603575781"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 10,
+        "direct_diag_diff": "n/a (analytic)",
+        "subspace_fraction": "9/100"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "7.024e-81",
+          "mid": "0.151541376021736629420669"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "1.405e-80",
+          "mid": "0.303082752043473258841339"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 20,
+        "direct_diag_diff": "n/a (analytic)",
+        "subspace_fraction": "9/400"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "7.351e-81",
+          "mid": "0.0335678301703408239938316"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "1.470e-80",
+          "mid": "0.0671356603406816479876631"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 50,
+        "direct_diag_diff": "n/a (analytic)",
+        "subspace_fraction": "9/2500"
+      },
+      {
+        "E_LB_from_J_bits": {
+          "arb_radius_upper": "7.812e-81",
+          "mid": "0.0101232483463257935821051"
+        },
+        "E_LB_from_J_sub_bits": {
+          "arb_radius_upper": "6.356e-81",
+          "mid": "1.58496250072115618145374"
+        },
+        "J_Ud_bits": {
+          "arb_radius_upper": "1.562e-80",
+          "mid": "0.0202464966926515871642101"
+        },
+        "J_sub_Ud_bits": {
+          "arb_radius_upper": "1.271e-80",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 100,
+        "direct_diag_diff": "n/a (analytic)",
+        "subspace_fraction": "9/10000"
+      }
+    ]
+  },
+  "cc_nonunitary_failure": {
+    "CNOT_BA_trD_CC_bits": 1,
+    "CNOT_BA_trD_exact_E_bits": 0,
+    "CSWAP_trD_CC_bits": 2,
+    "CSWAP_trD_exact_E_bits": 0,
+    "note": "Exact non-unitary failure of CC (Cleve-May Sec. 5), verified symbolically on full density matrices."
+  },
+  "cswap_exact": {
+    "CC_half_CSWAP": 1.0,
+    "CC_opt_CSWAP": 2.0,
+    "J_CSWAP_bits": {
+      "arb_radius_upper": "2.624e-80",
+      "arb_vs_iv_diff": "1.962e-41",
+      "mid": "0.548794940695398532581050356569",
+      "mpmath_iv_width": "2.952e-80"
+    },
+    "J_CSWAP_half_bits": {
+      "arb_radius_upper": "1.312e-80",
+      "arb_vs_iv_diff": "4.019e-41",
+      "mid": "0.274397470347699266290525178285",
+      "mpmath_iv_width": "1.476e-80"
+    },
+    "S_ABC": 2,
+    "S_ABD": 1,
+    "closed_form": "2 - (5/8) * log2(5)",
+    "eigs_BC": {
+      "0": 3,
+      "1/2": 1,
+      "1/8": 4
+    },
+    "eigs_BD": {
+      "0": 12,
+      "1/8": 3,
+      "5/8": 1
+    },
+    "printed_2611_approx": 0.55
+  },
+  "theorem": "T3_hasegawa_may_benchmarks_and_Ud_sequence",
+  "u_perfect_properties": {
+    "CC_opt_d3_30rand_mixed_P_max": "0.593796076853",
+    "CC_opt_d3_40start_pure_P_max": "1.584962500717",
+    "CC_opt_d3_lower_bound_proved": "log2(3)",
+    "J_U_perfect_d3_bits": {
+      "arb_radius_upper": "1.271e-80",
+      "arb_vs_iv_diff": "3.712e-40",
+      "mid": "3.16992500144231236290747788790",
+      "mpmath_iv_width": "1.687e-80"
+    },
+    "d3_all_6_marginals_maximally_mixed": true,
+    "d3_complementary_equivalence_Ec_eq_ER": true,
+    "d3_weyl_covariance_verified": true,
+    "d5_unitary_verified": true,
+    "log2_3_bits": {
+      "arb_radius_upper": "6.356e-81",
+      "arb_vs_iv_diff": "1.856e-40",
+      "mid": "1.58496250072115618145373894395",
+      "mpmath_iv_width": "8.434e-81"
+    },
+    "printed_2611_approx": 1.58,
+    "scope_note": "Analytically proved for P=Psi+ (all pure phi) and mixed phi=pi; general-P upper bound CC_opt<=log2(3) corroborated numerically (not claimed as unconditional proof).",
+    "symbolic_Psi_plus_I_AC_constant_for_all_pure_phi": "log2(d)",
+    "symbolic_pi_I_AC_equals_zero": true
+  }
+}

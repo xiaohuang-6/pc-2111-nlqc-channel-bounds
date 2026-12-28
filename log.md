@@ -1,0 +1,26 @@
+# PC-2111 Work Log
+
+Chronological summary of derivations, primary-source inspections, bugs caught, and Slurm verification runs.
+
+- **Preflight & duplicate check:** Read `PC-2111` (`PC-002111`) from `queue_200.json`. Queried `OpenRSI-Foundation/physics-commons` (`--state all`) across six search strings and located **two prior accepted full solutions**: `#9200` (Q. Qian, real-entry discontinuity) and `#9256` (X. Zhang & Z. Cui, rational-entry $\mathrm{MIP}^*=\mathrm{RE}$ undecidability). Scoped this contribution strictly as a disjoint **partial result** on pure isometries, two-qubit Cartan theory, Hasegawa–May benchmarks / Theorem 13 $U_d$ sequence, and depolarized CNOT zero-cost certificates.
+- **Primary-source inspection:** Verified HTTP `200` on all card and reference URLs (`PC-2111`, `2602.00255v4`, `2611.23378v1`, `2605.02840v4`, `1210.4359`, DOI `10.1088/1367-2630/15/10/103002`, `#9200`, `#9256`). Downloaded open-access PDFs to private scratch (never redistributed) and rendered PNG pages for `2602.00255v4` pp. 4, 5, 15, 24 and `2611.23378v1` p. 19. Confirmed three printed defects in `2602.00255v4`: Eq. (120) $\mathrm{RXX}(\pi/2)$ printed as $\mathrm{RXX}(\pi/4)$ (factor-of-2 angle erratum), p. 5 "controllably correlated" typo (intended "controllably entangled"), and p. 15 Eq. (76) subscript $\Psi_1$ (intended $\rho^1$). Confirmed TFKW Theorem 3/4 overlap formula directly from `1210.4359`.
+- **Exploratory bugs caught early:**
+  1. Initial `U_perfect(d=3)` `einsum("acd,ecd->aced", ...)` forgot to contract `d`, giving negative mutual information (`-0.91`); fixed to `"acd,efd->acef"`, revealing that $I(A:C)_{\rho(\Psi^+,|\phi\rangle)} \equiv \log_2 3$ identically for all pure $|\phi\rangle_{B'}$.
+  2. Initial depolarized-CNOT LP imposed equality across all 15 non-identity Paulis with an incomplete protocol list (`p_0 = 1.0`); adding local/SWAP Cliffords and one-round send-and-measure CNOT protocols yielded the exact 9-term rational certificate `p_0 = 8/11` with weights `{1,1,1,2,2,1,1,1,1}/11`.
+  3. Initial draft thought $J(\mathcal{D}_A\circ U_{\mathrm{perfect}}) \neq J(\mathcal{D}_B\circ U_{\mathrm{perfect}})$, which failed because $U_{\mathrm{perfect}}$ is symmetric up to reflection; switched local-noise asymmetry test to `CNOT` (gap `0.811278` bits) and `CSWAP` ($J_{\mathrm{sym}}$ gain `1.105843` bits).
+- **Slurm build & bug-catch iterations (`-A m5446 -C cpu`):**
+  - Job `64054301` (`shared`): `flint.arb` lacks `.abs()` method (use `abs(x)`). Audited all `flint.arb`/`mp.iv` calls across all scripts.
+  - Job `64054645` (`shared`): T1 passed; naive interval enclosure in T2 BnB bloated near the flat Berkeley $B$ peak (`best=0.602544`). Switched to monotonic $x_k=\cos(2c_k), y_k=\sin(2c_k)$ parameterization plus exact zero-tolerance Weyl+Sylvester Hessian certificate inside $B_{0.05}$ and mean-value centered-form BnB outside $B_{0.05}$.
+  - Job `64055181`: cancelled immediately after spotting Gershgorin slack `+2.2187` on `8x8x8`; replaced with Weyl + exact Arb Sylvester.
+  - Job `64055635` (`debug`): Hessian closed `29995/30000` boxes (`remaining=5`). Added per-box tightest $\mu$ selection.
+  - Job `64055673` (`debug`): Hessian certified `B_0.05` completely; outside BnB hit `250k` nodes with naive bounds. Added exact mean-value centered form inside `J_half_box_upper_lower`.
+  - Job `64055800` (`debug`): Hessian + BnB (`4284` + `5127` boxes) and all 13 Cleve–May gates passed! Fixed sign in `M_sq.eigenvals()` (`[H,[H,·]]` for Hermitian $H$).
+  - Job `64055848` (`debug`): Root system and symbolic Weyl volume `pi/768` passed! Fixed `np.zeros_like(ca)` -> `np.zeros_like(ps[0])`.
+  - Job `64055950` (`debug`): T1 and T2 passed completely (`E_Haar[J/2] = 0.55516902`, MC `z = 0.083`). Fixed exact zero-endpoint guard at `d == d_S` in `prove_theorem_3.py`.
+  - Job `64056004` (`debug`): Direct matrix diag caught a missing off-diagonal term in hand-derived `U_d` formula (`2.9301` vs `2.6910`). Re-derived the exact 3-line decomposition of $d^2\rho_{AC}$ and proved symbolically its 4D active-subspace characteristic polynomial $\lambda(\lambda-1)(\lambda^2-(d^2-d_S^2+2)\lambda+(d_S(d-d_S)+1)^2)$ for all odd $d_S\ge 3$ and $d\ge d_S$.
+  - Job `64056333` (`debug`): Caught `SymPy 1.14.0` quirk where `M_4.charpoly(lam_sym).as_expr()` strips `positive=True` from `lam`; switched to `(lam_sym * sp.eye(4) - M_4).det()`.
+  - Job `64056651` (`debug`): `U_d` passed! Fixed `CNOT_BA` on $\phi_2=\pi_B$: $\rho^2_{AC} = (\Psi^++\Phi^+)/2$ has $I(A:C)=1$ (so $\mathrm{CC}=1$, not $2$; `CSWAP` gives $\mathrm{CC}=2$).
+  - Job `64056760` (`debug`): T1, T2, T3 all passed! Direct $16\times 16$ Choi check caught `q=(1/2,1/2,0,0)` typo for CNOT in `prove_theorem_4.py`/`crosscheck.cpp`/`check_all.py` (true `q=(1/4,1/4,1/4,1/4)`).
+  - Job `64056889` (`debug`): Fixed missing `/ 2` in bisection `mid = ((lo + hi) / 2).mid()`.
+  - Job `64056956` (`debug`): Bisection converged to $10^{-71}$, collapsing `.str(70)` endpoints; padded `mp.iv` sign-change bracket to $\pm 10^{-60}$ at 68 digits.
+  - **Job `64057017` (`debug`, `00:00:42`):** **FULL PASS** — T1, T2, T3, T4, audit (`11` calc / `5` flagged, `7` manual), zero-warning ISO C++17 (`26` lines), `24/24` tamper tests rejected, `PYC_COUNT=0`.

@@ -1,0 +1,262 @@
+{
+  "cartan_sympy": {
+    "berkeley_B_exact_formula": "J(B)/2 = h(cos^2(pi/8)) = h((2+sqrt(2))/4)",
+    "c3_reflection_symmetry": true,
+    "cartan_chi_AC_bell_diagonal": true,
+    "cartan_chi_AD_bell_diagonal": true,
+    "zero_cost_codimension_in_SU4": 3,
+    "zero_cost_vertices_full_alcove": [
+      "(0,0,0)",
+      "(pi/4,pi/4,pi/4)",
+      "(pi/4,pi/4,-pi/4)"
+    ]
+  },
+  "gates_13_plus_erratum": [
+    {
+      "J_half_arb_vs_mp_diff": "0.000e+00",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": -0.5,
+      "best_published_fig2": 1.0,
+      "cartan_over_pi": [
+        "1/4",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "CNOT",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 1.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": 0.0,
+      "best_published_fig2": 0.5,
+      "cartan_over_pi": [
+        "1/4",
+        "1/4",
+        "0/1"
+      ],
+      "gate": "DCNOT",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.60087603669285610084202704386",
+      "J_half_minus_best_published": -0.000124,
+      "best_published_fig2": 0.601,
+      "cartan_over_pi": [
+        "1/4",
+        "1/8",
+        "0/1"
+      ],
+      "gate": "Berkeley B",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 0.601,
+      "ratio_J_half_to_CC_half": 1.201752
+    },
+    {
+      "J_half_arb_vs_mp_diff": "0.000e+00",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": -0.5,
+      "best_published_fig2": 1.0,
+      "cartan_over_pi": [
+        "1/4",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "RXX(pi/2)=exp(-i pi/4 XX)",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 1.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "4.217e-81",
+      "J_half_bits": "0.30043801834642805042101352193",
+      "J_half_minus_best_published": null,
+      "best_published_fig2": null,
+      "cartan_over_pi": [
+        "1/8",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "RXX(pi/4)_Eq120_erratum",
+      "published_CC_half_fig2": null,
+      "published_CE_fig2": null,
+      "ratio_J_half_to_CC_half": null
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": 0.0,
+      "best_published_fig2": 0.5,
+      "cartan_over_pi": [
+        "1/4",
+        "1/4",
+        "0/1"
+      ],
+      "gate": "iSWAP",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "4.217e-81",
+      "J_half_bits": "0.548794940695398532581050356569",
+      "J_half_minus_best_published": 0.248795,
+      "best_published_fig2": 0.3,
+      "cartan_over_pi": [
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "gate": "sqrtSWAP",
+      "published_CC_half_fig2": 0.3,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.829316
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.475562199110862373366289413901",
+      "J_half_minus_best_published": -0.004438,
+      "best_published_fig2": 0.48,
+      "cartan_over_pi": [
+        "1/4",
+        "1/4",
+        "1/24"
+      ],
+      "gate": "Sycamore",
+      "published_CC_half_fig2": 0.48,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 0.990755
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": 0.0,
+      "best_published_fig2": 0.5,
+      "cartan_over_pi": [
+        "1/4",
+        "1/4",
+        "0/1"
+      ],
+      "gate": "Magic",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "0.000e+00",
+      "J_half_bits": "0.580538034371279694151404944304",
+      "J_half_minus_best_published": 0.500538,
+      "best_published_fig2": 0.08,
+      "cartan_over_pi": [
+        "3/16",
+        "3/16",
+        "0/1"
+      ],
+      "gate": "Dagwood Bumstead",
+      "published_CC_half_fig2": 0.08,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 7.256725
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.30043801834642805042101352193",
+      "J_half_minus_best_published": 0.000438,
+      "best_published_fig2": 0.3,
+      "cartan_over_pi": [
+        "1/8",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "CS",
+      "published_CC_half_fig2": 0.3,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.00146
+    },
+    {
+      "J_half_arb_vs_mp_diff": "0.000e+00",
+      "J_half_bits": "0.11666331432546750812179521682",
+      "J_half_minus_best_published": -0.003337,
+      "best_published_fig2": 0.12,
+      "cartan_over_pi": [
+        "1/16",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "CT",
+      "published_CC_half_fig2": 0.12,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 0.972194
+    },
+    {
+      "J_half_arb_vs_mp_diff": "0.000e+00",
+      "J_half_bits": "0.5",
+      "J_half_minus_best_published": 0.0,
+      "best_published_fig2": 0.5,
+      "cartan_over_pi": [
+        "1/4",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "ECR",
+      "published_CC_half_fig2": 0.5,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.0
+    },
+    {
+      "J_half_arb_vs_mp_diff": "2.108e-81",
+      "J_half_bits": "0.30043801834642805042101352193",
+      "J_half_minus_best_published": 0.000438,
+      "best_published_fig2": 0.3,
+      "cartan_over_pi": [
+        "1/8",
+        "0/1",
+        "0/1"
+      ],
+      "gate": "CSX",
+      "published_CC_half_fig2": 0.3,
+      "published_CE_fig2": 0.0,
+      "ratio_J_half_to_CC_half": 1.00146
+    }
+  ],
+  "global_max_bnb": {
+    "bnb_nodes_expanded_outside": 5127,
+    "global_max_J_half": {
+      "arb_radius_upper": "2.306e-80",
+      "arb_vs_iv_diff": "3.197e-41",
+      "mid": "0.600876036692856100842027043860",
+      "mpmath_iv_width": "2.214e-80"
+    },
+    "grad_at_B_sympy": [
+      "0",
+      "0",
+      "0"
+    ],
+    "hessian_box_radius_Linf": 0.05,
+    "hessian_boxes_certified": 4284,
+    "hessian_max_eig_upper": -0.020178,
+    "outside_box_certified_drop": 0.0004,
+    "proof_type": "exact_zero_tolerance_weyl_sylvester_hessian_plus_interval_bnb",
+    "unique_maximizer_in_W_plus": "(pi/4, pi/8, 0) [Berkeley B gate]"
+  },
+  "haar_average_weyl": {
+    "J_half_vs_CC_half_advantage": 0.325169,
+    "cleve_may_fig4_CC_half_mean": 0.23,
+    "haar_mc_mean": "0.555228",
+    "haar_mc_samples": 4000,
+    "haar_mc_se": "0.000703",
+    "haar_mc_z_score": 0.083,
+    "haar_measure_of_zero_cost_set": "0",
+    "weyl_gl24_mean": "0.555169029059",
+    "weyl_gl36_mean": "0.555169029059",
+    "weyl_gl36_vs_gl48_diff": "4.441e-16",
+    "weyl_gl48_mean": "0.555169029059",
+    "weyl_normalization_exact_float": "0.0040906154343617",
+    "weyl_normalization_exact_sympy": "pi/768"
+  },
+  "theorem": "T2_two_qubit_cartan_exact_and_cleve_may_gates"
+}

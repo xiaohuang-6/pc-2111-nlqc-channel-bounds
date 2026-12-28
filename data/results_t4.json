@@ -1,0 +1,312 @@
+{
+  "cnot_threshold_bracket": {
+    "p_0_upper_bound_exact": "8/11",
+    "p_J_lower_bound": "0.152563931935282819673709",
+    "statement": "True zero-cost depolarizing threshold p_E*(CNOT) lies in [0.1525639319, 8/11 = 0.727272727273]."
+  },
+  "depolarizing_analysis": {
+    "direct_16x16_cnot_p01_check_err": "2.776e-16",
+    "global_depolarizing_thresholds": [
+      {
+        "J_p0_bits": {
+          "arb_radius_upper": "1.295e-80",
+          "mid": "1.00000000000000000000000"
+        },
+        "d": 2,
+        "gate": "CNOT",
+        "p_J_zero_crossing": {
+          "arb_radius_upper": "1.000e-60",
+          "mid": "0.152563931935282819673709"
+        }
+      },
+      {
+        "J_p0_bits": {
+          "arb_radius_upper": "1.295e-80",
+          "mid": "1.00000000000000000000000"
+        },
+        "d": 2,
+        "gate": "iSWAP",
+        "p_J_zero_crossing": {
+          "arb_radius_upper": "1.000e-60",
+          "mid": "0.152563931935282819673709"
+        }
+      },
+      {
+        "J_p0_bits": {
+          "arb_radius_upper": "4.967e-80",
+          "mid": "1.20175207338571220168405"
+        },
+        "d": 2,
+        "gate": "Berkeley B",
+        "p_J_zero_crossing": {
+          "arb_radius_upper": "1.000e-60",
+          "mid": "0.163171116046072280902915"
+        }
+      },
+      {
+        "J_p0_bits": {
+          "arb_radius_upper": "2.506e-80",
+          "mid": "1.09758988139079706516210"
+        },
+        "d": 2,
+        "gate": "sqrtSWAP",
+        "p_J_zero_crossing": {
+          "arb_radius_upper": "1.000e-60",
+          "mid": "0.144119214418298868933868"
+        }
+      },
+      {
+        "J_p0_bits": {
+          "arb_radius_upper": "1.175e-79",
+          "mid": "3.16992500144231236290748"
+        },
+        "d": 3,
+        "gate": "U_perfect(d=3)",
+        "p_J_zero_crossing": {
+          "arb_radius_upper": "1.000e-60",
+          "mid": "0.287086665176096229614269"
+        }
+      }
+    ],
+    "local_input_noise_asymmetry_p05": {
+      "CNOT_J_DA_bits": "-1.360073065155",
+      "CNOT_J_DB_bits": "-0.548794940695",
+      "CNOT_J_swap_DA_bits": "-0.548794940695",
+      "CNOT_gap_DB_minus_DA_bits": "0.811278124459",
+      "CSWAP_J_DA_bits": "-1.427936828035",
+      "CSWAP_J_DB_bits": "-0.248584836779",
+      "CSWAP_J_swap_DA_bits": "-0.322093483439",
+      "CSWAP_J_sym_gain_on_DA_bits": "1.105843344596",
+      "U_perfect_d3_J_DA_exact_arb": {
+        "arb_radius_upper": "9.329e-80",
+        "mid": "-1.47889378490079864305157"
+      }
+    }
+  },
+  "exact_cnot_zero_cost_certificate": {
+    "all_16_twirl_pairs_local_pauli": true,
+    "all_9_protocols_cptp_complete": true,
+    "exact_p0_float": "0.7272727272727273",
+    "exact_p0_rational": "8/11",
+    "exact_signal_fraction": "3/11",
+    "full_16x16_choi_exact_zero_error": true,
+    "note": "Explicit 9x16=144-branch local/1-round zero-entanglement protocol reproducing (3/11)CNOT + (8/11)D_pi EXACTLY on the full 16x16 Choi matrix. Note BmX_0_2_0 and AmZ_0_1_0 use NO communication at all (purely local projective measurement + Pauli feedback).",
+    "protocols": [
+      {
+        "kraus_count": 1,
+        "name": "local_X_otimes_Y",
+        "twirled_ptm_diag": [
+          1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 1,
+        "name": "SWAP_after_H_otimes_XH",
+        "twirled_ptm_diag": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 1,
+        "name": "SWAP_after_SH_otimes_HS",
+        "twirled_ptm_diag": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "Bob_measX_flipY_on_1",
+        "twirled_ptm_diag": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weight": "2/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "Alice_measZ_flipX_on_1",
+        "twirled_ptm_diag": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "weight": "2/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "sendA_CNOT_measC_X",
+        "twirled_ptm_diag": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "sendA_CNOT_measC_Y",
+        "twirled_ptm_diag": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "sendB_CNOT_measD_Y",
+        "twirled_ptm_diag": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "weight": "1/11"
+      },
+      {
+        "kraus_count": 2,
+        "name": "sendB_CNOT_measD_Z",
+        "twirled_ptm_diag": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weight": "1/11"
+      }
+    ]
+  },
+  "theorem": "T4_Jsub_depolarizing_brackets_and_exact_zero_cost_cert",
+  "zero_cost_classes": {
+    "CC_channels_E_eq_0": true,
+    "J_sub_bound_statement": "E(N) >= (1/2) * sup_{iota_A, iota_B, E_C, E_D} J_sym((E_C x E_D) o N o (iota_A x iota_B))",
+    "PR_box_CC_channel_exact_zero_entanglement_demo": true,
+    "one_sided_input_E_eq_0": true,
+    "one_sided_output_E_eq_0": true
+  }
+}
